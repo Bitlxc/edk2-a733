@@ -23,10 +23,7 @@ Clone this branch as the overlay:
 git clone --branch windows-arm64 https://github.com/Bitlxc/edk2-a733.git ~/edk2-a733
 ```
 
-Prepare the pinned TianoCore workspace (`b03a21a63e`), BaseTools, platform
-source links, and EDK2 patches as in the upstream README. In its overlay
-setup step, use the checkout above instead of cloning upstream again. From
-that TianoCore workspace, generate the tables and compile the opt-in firmware:
+Follow the [upstream build prerequisites at this branch's base revision](https://github.com/by-ai-for-ai/edk2-a733/blob/d56afa97afb5d884baaa2270c2daf3d461cc46e2/README.md#build--deploy), steps 1–6, to prepare the pinned TianoCore workspace (`b03a21a63e`), BaseTools, platform source links, and EDK2 patches. For the overlay in step 5, use the checkout above instead of cloning upstream. From the TianoCore workspace, generate the tables and compile the opt-in firmware:
 
 ```bash
 python3 Platform/OrangePi/OrangePi4ProPkg/AcpiTables/gen_acpi.py
