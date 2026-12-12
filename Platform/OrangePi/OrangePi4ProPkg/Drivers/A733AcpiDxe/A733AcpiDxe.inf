@@ -1,0 +1,39 @@
+## @file
+#  Minimal ACPI table publisher for the Allwinner A733 / Orange Pi 4 Pro.
+#
+#  Installs FADT/MADT/GTDT/DSDT through EFI_ACPI_TABLE_PROTOCOL; AcpiTableDxe
+#  builds RSDP/RSDT/XSDT on top of them.  Windows on ARM requires this set.
+#
+#  Copyright (c) 2026, carpi-os contributors.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = A733AcpiDxe
+  FILE_GUID                      = 3D6F1C42-8B27-4E90-A5D8-6C21F0B47E93
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 0.1
+  ENTRY_POINT                    = A733AcpiEntry
+
+[Sources]
+  A733AcpiDxe.c
+  AcpiTableBlobs.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  Platform/OrangePi/OrangePi4ProPkg/OrangePi4ProPkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiAcpiTableProtocolGuid     ## CONSUMES
+
+[Depex]
+  gEfiAcpiTableProtocolGuid

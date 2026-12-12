@@ -153,6 +153,10 @@
   INF  Platform/OrangePi/OrangePi4ProPkg/Drivers/SunxiSimpleFbGopDxe/SunxiSimpleFbGopDxe.inf
 
   # SMBIOS protocol producer + Allwinner A733 record publisher.
+!if $(A733_WINDOWS_ACPI) == TRUE
+  INF  MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf
+  INF  Platform/OrangePi/OrangePi4ProPkg/Drivers/A733AcpiDxe/A733AcpiDxe.inf
+!endif
   INF  MdeModulePkg/Universal/SmbiosDxe/SmbiosDxe.inf
   INF  Platform/OrangePi/OrangePi4ProPkg/Drivers/OrangePiLogoDxe/OrangePiLogoDxe.inf
   INF  Platform/OrangePi/OrangePi4ProPkg/Drivers/SunxiSmbiosDxe/SunxiSmbiosDxe.inf

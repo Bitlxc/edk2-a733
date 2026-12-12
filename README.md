@@ -1,5 +1,10 @@
 # edk2-a733 — UEFI/EDK2 firmware for Allwinner A733 (Orange Pi 4 Pro)
 
+> **Windows ARM64 development branch (Orange Pi 4 Pro):** see the
+> [migration status and build instructions](docs/windows-arm64.md) and the
+> [board Wi-Fi prototype](drivers/wifi/aic8800). The release notes below
+> describe upstream firmware, not a validated Windows image.
+
 **The first UEFI firmware for the Allwinner A733, written entirely by AI.** A working
 **EDK2 (TianoCore)** port for the **Orange Pi 4 Pro** that now boots **straight from the board's own
 SPI flash**. There is no SD card and no U-Boot in the chain:

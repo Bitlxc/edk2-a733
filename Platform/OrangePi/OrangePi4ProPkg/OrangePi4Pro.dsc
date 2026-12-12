@@ -24,6 +24,7 @@
   # Must match PRELOADED_BL33_BASE in the TF-A platform makefile.
   # TODO: confirm with your TF-A a733 platform port.
   DEFINE FIRMWARE_BASE    = 0x41000000
+  DEFINE A733_WINDOWS_ACPI = FALSE
 
 ################################################################################
 [BuildOptions]
@@ -165,6 +166,10 @@
 
 ################################################################################
 [PcdsFixedAtBuild.common]
+!if $(A733_WINDOWS_ACPI) == TRUE
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiDefaultOemId|"OPI4PR"
+  gEfiMdeModulePkgTokenSpaceGuid.PcdAcpiExposedTableVersions|0x00000003
+!endif
   gEmbeddedTokenSpaceGuid.PcdDmaDeviceLimit|0xFFFFFFFF       # OHCI is a 32-bit bus master: DMA buffers below 4 GB
   #
   # Serial / UART (NS16550, UART0 on Orange Pi 4 Pro)
@@ -283,6 +288,10 @@
 
 ################################################################################
 [Components.AARCH64]
+!if $(A733_WINDOWS_ACPI) == TRUE
+  MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf
+  Platform/OrangePi/OrangePi4ProPkg/Drivers/A733AcpiDxe/A733AcpiDxe.inf
+!endif
   #
   # SEC / PrePi — entry point from TF-A BL31, goes straight to DXE (no PEI).
   # ArmVirtPrePiUniCoreRelocatable is the standard EDK2 PrePi for BL33 payloads.

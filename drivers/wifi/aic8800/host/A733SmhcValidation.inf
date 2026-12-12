@@ -1,0 +1,48 @@
+; Offline catalog validation only. Do not install or create this root device.
+[Version]
+Signature="$Windows NT$"
+Class=SDHost
+ClassGuid={a0a588a4-c46f-4b37-b7ea-c82fe89870c6}
+Provider=%Provider%
+DriverVer=12/05/2026,0.1.0.0
+CatalogFile=A733SmhcValidation.cat
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTARM64.10.0...26100
+
+[Models.NTARM64.10.0...26100]
+%DeviceDesc%=Host,ROOT\A733SDC1PACKAGEVALIDATION
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+[DestinationDirs]
+Host.Copy=13
+
+[SourceDisksNames]
+1=%DiskName%
+
+[SourceDisksFiles]
+A733SmhcValidation.sys=1
+
+[Host.NT]
+CopyFiles=Host.Copy
+
+[Host.Copy]
+A733SmhcValidation.sys
+
+[Host.NT.Services]
+AddService=A733SmhcValidation,0x00000002,Host.Service
+
+[Host.Service]
+DisplayName=%DeviceDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\A733SmhcValidation.sys
+
+[Strings]
+Provider="Orange Pi 4 Pro WoA Project"
+DeviceDesc="A733 SDPORT Package Validation (no hardware binding)"
+DiskName="A733 SDPORT Offline Validation Package"

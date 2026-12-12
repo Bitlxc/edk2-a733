@@ -1,0 +1,50 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%Provider%
+CatalogFile=AicD80SdioProbe.cat
+DriverVer=12/05/2026,0.1.0.0
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=AicModels,NTARM64.10.0...26100
+
+[AicModels.NTARM64.10.0...26100]
+%DeviceDesc%=AicProbe,SD\VID_C8A1&PID_0082
+
+[DestinationDirs]
+AicProbe.Copy=13
+
+[SourceDisksNames]
+1=%DiskName%,,,
+
+[SourceDisksFiles]
+AicD80SdioProbe.sys=1
+
+[AicProbe.NT]
+CopyFiles=AicProbe.Copy
+
+[AicProbe.Copy]
+AicD80SdioProbe.sys
+
+[AicProbe.NT.Services]
+AddService=AicD80SdioProbe,0x00000002,AicProbe.Service
+
+[AicProbe.Service]
+DisplayName=%DeviceDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\AicD80SdioProbe.sys
+
+[AicProbe.NT.Wdf]
+KmdfService=AicD80SdioProbe,AicProbe.Wdf
+
+[AicProbe.Wdf]
+KmdfLibraryVersion=1.33
+
+[Strings]
+Provider="Orange Pi 4 Pro WoA Project"
+DeviceDesc="AIC8800D80 SDIO Enumeration Probe"
+DiskName="AIC8800D80 SDIO Probe Package"

@@ -3,6 +3,12 @@
 *.fd
 *.bin
 Build/
+/build/
+__pycache__/
+*.obj
+*.pdb
+/Platform/OrangePi/OrangePi4ProPkg/Drivers/A733AcpiDxe/AcpiTableBlobs.[ch]
+/Platform/OrangePi/OrangePi4ProPkg/AcpiTables/Generated/
 Conf/
 .vscode/
 
